@@ -1,8 +1,7 @@
-/* Cama con la colcha granate arrugada y un cojín de estrellas. */
+/* Cama con la colcha granate arrugada y su almohada. */
 import * as THREE from 'three';
 import { COLOR } from '../base/colores.js';
-import { crearLienzo, rectangulo } from '../base/lienzo.js';
-import { bulto, caja, crearGrupo, lamina, material, pieza } from '../base/piezas.js';
+import { bulto, caja, crearGrupo, material, pieza } from '../base/piezas.js';
 
 export function crearCama(cuarto) {
   const cama = crearGrupo(cuarto, [3.65, 0, 2.32]);
@@ -14,9 +13,7 @@ export function crearCama(cuarto) {
   // colcha, su doblez y la almohada, apoyada en el colchón
   pieza(cama, geometriaDeLaColcha(), { color: material(0x78182f, { side: THREE.DoubleSide }) });
   pieza(cama, geometriaDelDoblez(), { color: material(0x8f2a43, { side: THREE.DoubleSide }) });
-  bulto(cama, { medidas: [1.7, 0.42, 0.85], color: 0xe3d3c1, en: [-0.12, 1.08, -1.95] });
-
-  crearCojin(cama);
+  bulto(cama, { medidas: [1.7, 0.42, 0.85], color: 0xe3d3c1, en: [0, 1.08, -1.95] });
 }
 
 /**
@@ -69,32 +66,3 @@ function crearTela(columnas, filas, colocar) {
 
 const arrugas = (x, z) =>
   0.05 * Math.sin(x * 2.1 + z * 1.7) + 0.035 * Math.sin(x * 5 - z * 2.6) + 0.02 * Math.sin(z * 7 + x * 3);
-
-function crearCojin(cama) {
-  const INCLINACION = [-0.4, 0, 0];
-  const tela = crearLienzo(128, 96);
-  rectangulo(tela.pincel, 0, 0, 128, 96, '#f7f2e8');
-  for (let i = 0; i < 12; i++) {
-    const columna = i % 4;
-    const fila = Math.floor(i / 4);
-    dibujarEstrella(tela.pincel, 16 + columna * 32, 16 + fila * 32);
-  }
-  bulto(cama, { medidas: [0.95, 0.7, 0.3], color: 0xf7f2e8, en: [0.55, 1.27, -1.52], giro: INCLINACION });
-  lamina(cama, {
-    medidas: [0.68, 0.46],
-    color: material(0xffffff, { map: tela.textura }),
-    en: [0.55, 1.335, -1.365],
-    giro: INCLINACION,
-  });
-}
-
-function dibujarEstrella(pincel, x, y) {
-  pincel.fillStyle = '#a3243f';
-  pincel.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const angulo = (i * Math.PI) / 5 - Math.PI / 2;
-    const radio = i % 2 ? 3.4 : 8;
-    pincel.lineTo(x + Math.cos(angulo) * radio, y + Math.sin(angulo) * radio);
-  }
-  pincel.fill();
-}
