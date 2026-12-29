@@ -34,8 +34,7 @@ const sobreMi = defineCollection({
   schema: z.strictObject({
     github: enlace,
     correo: z.email({ error: "El correo no es válido" }).optional(),
-    un_poco_mas: z.array(z.object({ titulo: z.string(), texto: z.string() })),
-    ahora_mismo: z.array(z.string()),
+    un_poco_mas: z.array(z.object({ titulo: z.string().optional(), texto: z.string() })),
     estudios: z.array(z.object({ titulo: z.string(), centro: z.string(), estado: z.string() })),
     intereses: z.array(z.object({ titulo: z.string(), texto: z.string() })),
   }),

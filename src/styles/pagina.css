@@ -50,17 +50,14 @@
 }
 
 /* Lista con cuadraditos de color. */
-.lista,
 .apartados ul {
   margin-top: 8px;
 }
-.lista li,
 .apartados li {
   position: relative;
   margin-top: 4px;
   padding-left: 20px;
 }
-.lista li::before,
 .apartados li::before {
   content: "";
   position: absolute;
