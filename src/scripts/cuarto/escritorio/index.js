@@ -2,6 +2,7 @@
 import { COLOR } from '../base/colores.js';
 import { hacerPulsable } from '../base/interactivo.js';
 import { bulto, caja, cilindro, crearGrupo, piloto } from '../base/piezas.js';
+import { seMueve } from '../base/unir.js';
 import { crearEstanteria } from './estanteria.js';
 import { crearMonitor } from './monitor.js';
 import { crearPortatil } from './portatil.js';
@@ -24,7 +25,7 @@ export function crearEscritorio(cuarto) {
     color: COLOR.crema,
     en: [-0.62, 2.24, 0.5],
   });
-  return { grupo: mesa, monitor, taza };
+  return { grupo: mesa, monitor, taza: seMueve(taza) };
 }
 
 function crearTablero(mesa) {

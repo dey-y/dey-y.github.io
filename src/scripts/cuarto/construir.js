@@ -1,5 +1,6 @@
 /* Coloca todos los objetos en el cuarto. */
 import { crearBalda } from './balda/index.js';
+import { unirPiezas } from './base/unir.js';
 import { crearEscritorio } from './escritorio/index.js';
 import { crearSilla } from './escritorio/silla.js';
 import { crearCama } from './muebles/cama.js';
@@ -17,7 +18,7 @@ export function construirCuarto(cuarto, modeloEva) {
   crearCama(cuarto);
   crearMonopatin(cuarto);
   crearPlanta(cuarto);
-  return {
+  const objetos = {
     cristal: crearVentana(cuarto),
     cuadro: crearCuadro(cuarto),
     rack: crearRack(cuarto),
@@ -30,4 +31,6 @@ export function construirCuarto(cuarto, modeloEva) {
     balda: crearBalda(cuarto, modeloEva),
     personaje: crearPersonaje(cuarto),
   };
+  unirPiezas(cuarto);
+  return objetos;
 }

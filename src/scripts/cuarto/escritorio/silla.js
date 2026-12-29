@@ -1,12 +1,13 @@
 /* Silla de oficina con respaldo de malla. */
 import * as THREE from 'three';
 import { bulto, caja, cilindro, crearGrupo, esfera, material, pieza } from '../base/piezas.js';
+import { seMueve } from '../base/unir.js';
 
 const ESTRUCTURA = 0x2c2f39;
 const MALLA = 0x434754;
 
 export function crearSilla(cuarto) {
-  const silla = crearGrupo(cuarto, [1.1, 0, -1.75]);
+  const silla = seMueve(crearGrupo(cuarto, [1.1, 0, -1.75]));
   crearPatas(silla);
   cilindro(silla, { radio: [0.07, 0.09], alto: 0.85, color: ESTRUCTURA, en: [0, 0.6, 0] });
   bulto(silla, { medidas: [1.3, 0.28, 1.25], color: MALLA, en: [0, 1.12, 0] });

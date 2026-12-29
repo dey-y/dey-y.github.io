@@ -1,12 +1,13 @@
 /* Cabeza: cara, pelo mullet, capucha puesta y auriculares. */
 import * as THREE from 'three';
 import { aro, bulto, caja, cilindro, crearGrupo, esfera, luminoso, pieza } from '../base/piezas.js';
+import { seMueve } from '../base/unir.js';
 import { COLOR_PERSONAJE as TONO } from './colores.js';
 
 const LADOS = [-1, 1];
 
 export function crearCabeza(cuerpo) {
-  const cabeza = crearGrupo(cuerpo, [0, 0.9, 0]);
+  const cabeza = seMueve(crearGrupo(cuerpo, [0, 0.9, 0]));
   bulto(cabeza, { medidas: [1.42, 1.2, 1.26], color: TONO.piel, en: [0, 0.6, 0], forma: 2.7 });
   const ojos = crearCara(cabeza);
   crearPelo(cabeza);
@@ -16,7 +17,7 @@ export function crearCabeza(cuerpo) {
 }
 
 function crearCara(cabeza) {
-  const ojos = crearGrupo(cabeza, [0, 0.5, 0]); // van aparte para poder parpadear
+  const ojos = seMueve(crearGrupo(cabeza, [0, 0.5, 0])); // van aparte para poder parpadear
   for (const x of [-0.3, 0.3]) {
     const ojo = esfera(ojos, {
       radio: 1,

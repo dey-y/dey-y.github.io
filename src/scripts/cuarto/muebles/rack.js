@@ -2,6 +2,7 @@
 import { COLOR } from '../base/colores.js';
 import { hacerPulsable } from '../base/interactivo.js';
 import { caja, crearGrupo, curvaPor, esfera, luminoso, piloto, tubo } from '../base/piezas.js';
+import { seMueve } from '../base/unir.js';
 
 const LUZ_APAGADA = 0x24232a;
 
@@ -22,7 +23,7 @@ export function crearRack(cuarto) {
         en: [0.93, altura + 0.08, -0.5 + i * 0.17],
       });
       // cada luz parpadea a su ritmo
-      pilotos.push({ luz, desfase: Math.random() * 9, velocidad: 1 + Math.random() * 4 });
+      pilotos.push({ luz: seMueve(luz), desfase: Math.random() * 9, velocidad: 1 + Math.random() * 4 });
     }
     for (let i = 0; i < 3; i++) {
       const en = [0.92, altura - 0.13, -0.4 + i * 0.4];
@@ -52,7 +53,7 @@ export function crearCableDeRed(cuarto) {
     [3.22, 2.6, -4.6],
   ]);
   tubo(cuarto, { puntos: recorrido, radio: 0.05, tramos: 90, color: 0xc23a56 });
-  const paquete = esfera(cuarto, { radio: 0.13, color: luminoso(COLOR.amarillo) });
+  const paquete = seMueve(esfera(cuarto, { radio: 0.13, color: luminoso(COLOR.amarillo) }));
 
   /** El paquete de datos recorre el cable una y otra vez. */
   const animar = (tiempo) => recorrido.getPointAt((tiempo * 0.28) % 1, paquete.position);

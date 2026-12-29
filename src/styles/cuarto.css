@@ -132,7 +132,7 @@
   transform: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .con-3d #inicio {
     display: flex;
     flex-direction: column;
@@ -160,5 +160,33 @@
   .con-3d #sobre-mi {
     border-radius: 0;
     transform: translateY(60px);
+  }
+}
+
+/* Pantallas bajas, como un móvil tumbado: todo más pequeño y la luz a la derecha. */
+@media (max-height: 600px) and (orientation: landscape) {
+  .con-3d #presentacion {
+    top: 20px;
+  }
+  .con-3d #presentacion h1 {
+    font-size: clamp(30px, 4.4vw, 46px);
+  }
+  .con-3d #presentacion p {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .con-3d .botones-portada {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .con-3d .botones-portada a {
+    padding: 13px 14px;
+    font-size: 15px;
+  }
+  .con-3d #luz {
+    right: 20px;
+    bottom: 16px;
+    left: auto;
   }
 }

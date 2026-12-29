@@ -1,7 +1,7 @@
 /* Figura de Denji transformado en Chainsaw Man. Mide algo menos de 1 de alto y mira hacia +z. */
 import * as THREE from 'three';
 import { aro, bulto, caja, cilindro, crearGrupo, esfera, pieza, tubo } from '../base/piezas.js';
-import { entre, plastico, recorte, recorteDePerfil, torneado, unirPiezas } from './piezas_figura.js';
+import { entre, plastico, recorte, recorteDePerfil, torneado } from './piezas_figura.js';
 
 const LADOS = [1, -1];
 
@@ -30,7 +30,6 @@ export function crearDenji(hueco) {
   crearCorbataYTirador(figura, materiales);
   crearBrazos(figura, materiales);
   crearCabeza(figura, materiales);
-  unirPiezas(hueco);
 }
 
 function crearPeana(hueco) {

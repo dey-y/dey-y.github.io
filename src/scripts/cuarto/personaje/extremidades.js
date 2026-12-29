@@ -1,13 +1,14 @@
 /* Brazos y piernas. Cada uno tiene dos partes que giran: «arriba» (hombro o cadera) y «abajo» (codo o rodilla). */
 import * as THREE from 'three';
 import { aro, bulto, crearGrupo, esfera, material, pieza } from '../base/piezas.js';
+import { seMueve } from '../base/unir.js';
 import { COLOR_PERSONAJE as TONO } from './colores.js';
 import { crearZapatilla } from './zapatilla.js';
 
 function crearArticulacion(padre, x, y, largo) {
-  const arriba = crearGrupo(padre, [x, y, 0]);
+  const arriba = seMueve(crearGrupo(padre, [x, y, 0]));
   arriba.rotation.order = 'YXZ';
-  const abajo = crearGrupo(arriba, [0, -largo, 0]);
+  const abajo = seMueve(crearGrupo(arriba, [0, -largo, 0]));
   return { arriba, abajo };
 }
 

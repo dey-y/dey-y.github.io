@@ -14,7 +14,7 @@ const ANCHO_MOVIL = 760;
 const BARRA_SUPERIOR = 66; // hueco para el botón «Volver al cuarto»
 const MARGEN = 16;
 
-const esMovil = (ventana) => ventana.ancho < ANCHO_MOVIL;
+const esMovil = ({ ancho, alto }) => ancho <= ANCHO_MOVIL && alto >= ancho; // solo en vertical
 
 export function encuadreCuarto(ventana, hueco) {
   const mediaAltura = Math.max(7.5, 7.75 / (hueco.width / hueco.height));

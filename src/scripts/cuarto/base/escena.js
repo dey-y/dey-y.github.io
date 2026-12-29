@@ -25,8 +25,29 @@ export function crearEscena(contenedor) {
     camara,
     cuarto,
     dibujar: () => dibujante.render(escena, camara),
+    prepararPorPartes: () => prepararPorPartes({ dibujante, escena, camara, cuarto }),
     ponerLuz: (esDeNoche) => aplicarLuz(luces, esDeNoche ? LUZ_DE_NOCHE : LUZ_DE_DIA),
   };
+}
+
+/**
+ * La primera vez que se dibuja un objeto, la tarjeta gráfica tarda en prepararlo.
+ * Con todos a la vez la página se congelaría; aquí se hace de uno en uno, sin que se vea.
+ */
+async function prepararPorPartes({ dibujante, escena, camara, cuarto }) {
+  const fueraDeLaVista = new THREE.WebGLRenderTarget(1, 1);
+  const objetos = cuarto.children.filter((objeto) => objeto.visible && !objeto.isLight);
+  const ensenarSolo = (elegido) => objetos.forEach((objeto) => (objeto.visible = objeto === elegido));
+
+  for (const objeto of objetos) {
+    ensenarSolo(objeto);
+    dibujante.setRenderTarget(fueraDeLaVista);
+    dibujante.render(escena, camara);
+    dibujante.setRenderTarget(null);
+    await new Promise((seguir) => setTimeout(seguir)); // deja que la página responda
+  }
+  for (const objeto of objetos) objeto.visible = true;
+  fueraDeLaVista.dispose();
 }
 
 function crearLuces(escena, cuarto) {

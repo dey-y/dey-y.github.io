@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- El cuarto en miniatura: dos paredes, el suelo y la alfombra -->
+  <rect width="64" height="64" rx="14" fill="#fff4e8" />
+  <path d="M32 8 L10 20 V44 L32 32 Z" fill="#4a464b" />
+  <path d="M32 8 L54 20 V44 L32 32 Z" fill="#2f2b30" />
+  <path d="M32 32 L54 44 L32 56 L10 44 Z" fill="#8f5a38" />
+  <ellipse cx="32" cy="44" rx="12" ry="6.5" fill="#a3203f" />
+</svg>

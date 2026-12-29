@@ -8,6 +8,7 @@ import { dibujarCielo } from './dibujos/cielo.js';
 import { dibujarCodigo } from './dibujos/codigo.js';
 import { dibujarTele } from './dibujos/tele.js';
 import { crearAnimacion } from './movimiento/animacion.js';
+import { crearVigilante } from './movimiento/calidad.js';
 import { crearCamara } from './movimiento/camara.js';
 import { activarControles } from './movimiento/controles.js';
 import { crearCopiaMonitor } from './movimiento/copia_monitor.js';
@@ -120,13 +121,18 @@ export async function montarCuarto() {
   };
 
   animacion.avanzar(0, rutina, { deGolpe: true });
+  camara.colocar();
+  await escena.prepararPorPartes();
   ajustarTamano();
   new ResizeObserver(ajustarTamano).observe(contenedor);
   activarControles({ escena, etiquetas, giro, balda, recorrido, animarUnPaso, pintar });
 
   const direccion = location.hash.slice(1);
   if (recorrido.esSeccion(direccion)) recorrido.ir(direccion, { guardarEnHistorial: false });
-  if (!sinMovimiento) ponerEnMarcha(avanzar, pintar);
+  if (!sinMovimiento) {
+    const vigilar = crearVigilante({ dibujante: escena.dibujante, alBajar: ajustarTamano });
+    ponerEnMarcha({ avanzar, pintar, vigilar });
+  }
 }
 
 /** Espera dos fotogramas para que nada se anime al cargar la página. */
@@ -134,13 +140,15 @@ function activarTransiciones() {
   requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('listo')));
 }
 
-function ponerEnMarcha(avanzar, pintar) {
+function ponerEnMarcha({ avanzar, pintar, vigilar }) {
   let anterior = 0;
   requestAnimationFrame(function fotograma(ahora) {
     requestAnimationFrame(fotograma);
     if (document.hidden) return;
-    avanzar(Math.min(SALTO_MAXIMO, (ahora - anterior) / 1000));
+    const duracion = ahora - anterior;
     anterior = ahora;
+    avanzar(Math.min(SALTO_MAXIMO, duracion / 1000));
     pintar();
+    vigilar(duracion);
   });
 }
