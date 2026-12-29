@@ -4,7 +4,11 @@ import "@fontsource/gabarito/latin-500.css";
 import "@fontsource/gabarito/latin-700.css";
 import "@fontsource/gabarito/latin-800.css";
 import "../styles/base.css";
-import "../styles/paginas.css";
+import "../styles/portada.css";
+import "../styles/pagina.css";
+import "../styles/proyectos.css";
+import "../styles/sobre_mi.css";
+import "../styles/balda.css";
 import "../styles/cuarto.css";
 import evaUrl from "../assets/eva.bin?url";
 const { titulo, descripcion } = Astro.props;
@@ -19,6 +23,7 @@ const { titulo, descripcion } = Astro.props;
     <meta name="description" content={descripcion} />
     <link rel="preload" href={evaUrl} as="fetch" crossorigin />
     <script is:inline>
+      // Hasta que cargue el cuarto (o pasen 12 segundos) no se enseña la versión sin 3D.
       document.documentElement.classList.add("cargando");
       setTimeout(() => document.documentElement.classList.remove("cargando"), 12000);
     </script>

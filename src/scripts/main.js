@@ -1,10 +1,13 @@
-import './pagina.js';
+import './web/luz.js';
+import './web/barra_proyectos.js';
+import { raiz } from './web/pagina.js';
+
 /* Si el navegador no puede con el 3D, la web se queda como una página normal. */
-const root = document.documentElement;
 try {
-  await import('./cuarto/recorrido.js');
-} catch (e) {
-  console.error(e);
-  root.classList.remove('tres', 'fuera');
+  const { montarCuarto } = await import('./cuarto/index.js');
+  await montarCuarto();
+} catch (error) {
+  console.error(error);
+  raiz.classList.remove('con-3d', 'en-seccion');
 }
-root.classList.remove('cargando');
+raiz.classList.remove('cargando');

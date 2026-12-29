@@ -1,0 +1,95 @@
+/* Lo que comparten «Mis proyectos» y «Sobre mí». */
+.pagina {
+  --fondo: #fff5ea;
+  --texto: #2c1219;
+  --texto-suave: #7a5a58;
+  --acento: #a3243f;
+  --panel: #f8e2d3;
+  background: var(--fondo);
+  color: var(--texto);
+  transition:
+    background 0.6s,
+    color 0.6s;
+}
+:root[data-noche] .pagina {
+  --fondo: #2d1720;
+  --texto: #f8ebe1;
+  --texto-suave: #d3b1aa;
+  --acento: #ff9aa9;
+  --panel: #43212d;
+}
+.pagina:focus {
+  outline: 0;
+}
+/* Mientras carga el cuarto no se enseña la versión sin 3D. */
+.cargando .pagina {
+  display: none;
+}
+
+.contenido {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(28px, 5.5vh, 60px) clamp(20px, 4vw, 56px) 48px;
+}
+.contenido h2 {
+  color: var(--acento);
+  font-size: clamp(42px, 5vw, 72px);
+}
+.contenido h3 {
+  margin-top: 38px;
+  font-size: 26px;
+}
+.contenido h4 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.entradilla {
+  font-weight: 500;
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.3;
+}
+
+/* Lista con cuadraditos de color. */
+.lista,
+.apartados ul {
+  margin-top: 8px;
+}
+.lista li,
+.apartados li {
+  position: relative;
+  margin-top: 4px;
+  padding-left: 20px;
+}
+.lista li::before,
+.apartados li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.boton:hover {
+  background: var(--texto);
+}
+
+.pie-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin-top: 40px;
+}

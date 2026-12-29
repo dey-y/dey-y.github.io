@@ -1,0 +1,62 @@
+/* Panel de «Mi balda», con la ficha de cada figura. Solo se usa con 3D. */
+#balda {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 6;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: 20px;
+  background: #fdf1e6;
+  color: var(--sobre-claro);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.con-3d #balda {
+  display: flex;
+}
+#balda.visible {
+  opacity: 1;
+  visibility: visible;
+}
+#balda:focus {
+  outline: 0;
+}
+#balda .ficha {
+  flex: 1;
+}
+#balda h2 {
+  font-size: 25px;
+}
+#balda p {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+#balda #ficha-credito {
+  font-size: 14px;
+}
+#ficha-credito:empty {
+  display: none;
+}
+#balda button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #7a1a32;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+}
+#balda button:hover {
+  background: #a3243f;
+}

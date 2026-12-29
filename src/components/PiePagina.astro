@@ -1,0 +1,21 @@
+---
+/* Final de cada página: botón a la otra sección, GitHub y correo. */
+import { getEntry } from "astro:content";
+
+interface Props {
+  destino: string;
+  texto: string;
+}
+const { destino, texto } = Astro.props;
+const { github, correo } = (await getEntry("sobreMi", "sobre_mi"))!.data;
+---
+
+<p class="pie-pagina">
+  <a class="boton" href={destino}>
+    {texto}
+  </a>
+  <a href={github} target="_blank" rel="noopener">
+    {github.replace("https://", "")}
+  </a>
+  {correo && <a href={`mailto:${correo}`}>{correo}</a>}
+</p>

@@ -1,135 +1,87 @@
-<section id="sobre-mi" class="scr" tabindex="-1" aria-labelledby="sm">
-  <div class="bio">
-    <h2 id="sm">Sobre mí</h2>
-    <div class="yo">
-      <p class="lead">
-        Vivo entre redes, servidores y un portátil con NixOS que nunca termino de configurar.
-      </p>
-      <p>
-        Estudio 1º de ASIX en PlanetaFP, después de sacarme SMX y el curso CCNA de Cisco. Me fascina la
-        tecnología porque está en todas partes y casi nadie se fija en ella. La ciberseguridad me engancha por
-        lo mismo: es un mundo entero que casi no se ve.
-      </p>
-      <p>
-        Aprendo montando cosas. Tengo mis propios laboratorios y, cuando me falta una herramienta, la diseño y
-        la desarrollo con ayuda de IA.
-      </p>
+---
+/* «Sobre mí». Los textos están en src/content/sobre_mi.md. */
+import { getEntry, render } from "astro:content";
+import CreditoEva from "./CreditoEva.astro";
+import PiePagina from "./PiePagina.astro";
+
+const sobreMi = (await getEntry("sobreMi", "sobre_mi"))!;
+const { un_poco_mas, ahora_mismo, estudios, intereses } = sobreMi.data;
+const { Content: QuienSoy } = await render(sobreMi);
+
+/* La foto de cada figura la hace src/scripts/cuarto/movimiento/fotos_balda.js, en este orden. */
+const FOTOS = [
+  { destino: "#balda/0", nombre: "EVA-01" },
+  { destino: "#balda/2", nombre: "Chainsaw Man" },
+  { destino: "#balda/3", nombre: "Ataque a los Titanes" },
+];
+---
+
+<section id="sobre-mi" class="pagina" tabindex="-1" aria-labelledby="titulo-sobre-mi">
+  <div class="contenido">
+    <h2 id="titulo-sobre-mi">Sobre mí</h2>
+    <div class="quien-soy">
+      <QuienSoy />
     </div>
-    <aside aria-labelledby="um">
-      <h3 id="um">Un poco más de mí</h3>
+
+    <aside class="un-poco-mas" aria-labelledby="titulo-un-poco-mas">
+      <h3 id="titulo-un-poco-mas">Un poco más de mí</h3>
       <dl>
-        <div>
-          <dt>A qué juego</dt>
-          <dd>League of Legends y Apex Legends</dd>
-        </div>
-        <div>
-          <dt>Qué veo y leo</dt>
-          <dd>Evangelion, Chainsaw Man y Ataque a los Titanes</dd>
-        </div>
-        <div>
-          <dt>Idiomas que hablo</dt>
-          <dd>Español y catalán</dd>
-        </div>
-        <div>
-          <dt>Idiomas que me gustaría hablar</dt>
-          <dd>Inglés, alemán y japonés</dd>
-        </div>
+        {un_poco_mas.map(({ titulo, texto }) => (
+          <div>
+            <dt>{titulo}</dt>
+            <dd>{texto}</dd>
+          </div>
+        ))}
       </dl>
     </aside>
-    <div class="dos">
+
+    <div class="dos-columnas">
       <div>
         <h3>Ahora mismo</h3>
-        <ul class="pt">
-          <li>Construyo este portfolio.</li>
-          <li>Repaso redes con Packet Tracer y MySQL.</li>
-          <li>Busco prácticas para seguir aprendiendo.</li>
+        <ul class="lista">
+          {ahora_mismo.map((cosa) => (
+            <li>{cosa}</li>
+          ))}
         </ul>
       </div>
       <div>
         <h3>Estudios</h3>
-        <ul class="est">
-          <li>
-            <b>ASIX, primer curso</b>
-            <span>PlanetaFP</span>
-            <i>Ahora</i>
-          </li>
-          <li>
-            <b>SMX</b>
-            <span>CEV Barcelona</span>
-            <i>Terminado</i>
-          </li>
-          <li>
-            <b>CCNA</b>
-            <span>Curso de redes de Cisco</span>
-            <i>Terminado</i>
-          </li>
+        <ul class="estudios">
+          {estudios.map(({ titulo, centro, estado }) => (
+            <li>
+              <span class="titulo">{titulo}</span>
+              <span class="centro">{centro}</span>
+              <span class="estado">{estado}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
+
     <h3>Lo que me interesa</h3>
-    <dl class="int">
-      <div>
-        <dt>Ciberseguridad defensiva</dt>
-        <dd>Entender cómo se ataca un sistema para saber protegerlo. Es a lo que me quiero dedicar.</dd>
-      </div>
-      <div>
-        <dt>Redes</dt>
-        <dd>Montar topologías, romperlas y averiguar por qué han dejado de funcionar.</dd>
-      </div>
-      <div>
-        <dt>Un escritorio a mi gusto</dt>
-        <dd>NixOS, Hyprland y fondos animados. Si algo no me convence, lo cambio.</dd>
-      </div>
-      <div>
-        <dt>Inteligencia artificial</dt>
-        <dd>
-          La uso para construir mis proyectos y quiero estudiarla a fondo, junto con el análisis de datos.
-        </dd>
-      </div>
+    <dl class="intereses">
+      {intereses.map(({ titulo, texto }) => (
+        <div>
+          <dt>{titulo}</dt>
+          <dd>{texto}</dd>
+        </div>
+      ))}
     </dl>
+
     <div class="fotos">
       <h3>Lo que tengo en la balda</h3>
       <ul>
-        <li>
-          <a href="#balda/0">
-            <canvas width="480" height="480"></canvas>EVA-01
-          </a>
-        </li>
-        <li>
-          <a href="#balda/2">
-            <canvas width="480" height="480"></canvas>Chainsaw Man
-          </a>
-        </li>
-        <li>
-          <a href="#balda/3">
-            <canvas width="480" height="480"></canvas>Ataque a los Titanes
-          </a>
-        </li>
+        {FOTOS.map(({ destino, nombre }) => (
+          <li>
+            <a href={destino}>
+              <canvas width="480" height="480" />
+              {nombre}
+            </a>
+          </li>
+        ))}
       </ul>
-      <p class="cred">
-        Modelo 3D del EVA-01:{" "}
-        <a
-          href="https://sketchfab.com/3d-models/eva-01-5be173cb71c24a93827fb3fd1de593ea"
-          target="_blank"
-          rel="noopener"
-        >
-          AngryBearr
-        </a>
-        ,{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">
-          CC BY 4.0
-        </a>
-        , adaptado.
-      </p>
+      <CreditoEva />
     </div>
-    <p class="fin">
-      <a class="out" href="#proyectos">
-        Ver mis proyectos
-      </a>
-      <a href="https://github.com/dey-y" target="_blank" rel="noopener">
-        github.com/dey-y
-      </a>
-      <span>Correo por añadir</span>
-    </p>
+    <PiePagina destino="#proyectos" texto="Ver mis proyectos" />
   </div>
 </section>

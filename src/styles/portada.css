@@ -1,0 +1,98 @@
+/* La portada: presentación, botones y carteles del cuarto. */
+#presentacion {
+  max-width: 440px;
+  padding: 40px max(5vw, 20px);
+}
+#presentacion h1 {
+  font-size: clamp(46px, 6.4vw, 100px);
+}
+#presentacion p {
+  margin-top: 20px;
+  font-size: 20px;
+}
+.botones-portada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.botones-portada a,
+#luz,
+#volver {
+  min-height: 48px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--crema);
+  color: var(--cuarto);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.botones-portada a + a,
+#luz {
+  background: var(--cuarto-claro);
+  color: var(--crema);
+}
+.botones-portada a:hover,
+#luz:hover,
+#volver:hover {
+  background: var(--amarillo);
+  color: var(--sobre-claro);
+}
+
+/* Solo tienen sentido con el cuarto en 3D. */
+#cuarto,
+#aviso,
+#luz {
+  display: none;
+}
+
+.etiqueta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--sobre-claro);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.etiqueta:hover,
+.etiqueta.resaltada {
+  background: var(--amarillo);
+}
+
+@media (max-width: 760px) {
+  #presentacion h1 {
+    font-size: clamp(38px, 11.5vw, 54px);
+  }
+  #presentacion p {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  .botones-portada {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .botones-portada a {
+    padding: 13px 16px;
+  }
+  .etiqueta {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+}

@@ -1,13 +1,17 @@
+---
+/* Panel de «Mi balda». Los textos de cada figura están en src/scripts/cuarto/balda/fichas.js. */
+---
+
 <section id="balda" tabindex="-1" aria-label="Mi balda">
-  <button id="ant" aria-label="Anterior">
+  <button id="figura-anterior" aria-label="Anterior">
     ‹
   </button>
-  <div aria-live="polite">
-    <h2 id="bt">Mi balda</h2>
-    <p id="bd">Pulsa una figura o un manga para verlo de cerca.</p>
-    <p id="bc"></p>
+  <div class="ficha" aria-live="polite">
+    <h2 id="ficha-titulo">Mi balda</h2>
+    <p id="ficha-texto">Pulsa una figura o un manga para verlo de cerca.</p>
+    <p id="ficha-credito"></p>
   </div>
-  <button id="sig" aria-label="Siguiente">
+  <button id="figura-siguiente" aria-label="Siguiente">
     ›
   </button>
 </section>

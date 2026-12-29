@@ -1,31 +1,33 @@
+---
+/* Portada: la presentación y el hueco en el que se dibuja el cuarto. */
+---
+
 <main id="inicio">
-  <div id="hi">
+  <div id="presentacion">
     <h1>Hola, soy Deimar</h1>
     <p>Estudio ASIX y aprendo montando cosas. Este es mi cuarto: elige a dónde ir y te acompaño.</p>
-    <nav aria-label="Secciones" id="go">
+    <nav class="botones-portada" aria-label="Secciones">
       <a href="#proyectos">Ver mis proyectos</a>
       <a href="#sobre-mi">Conóceme</a>
     </nav>
   </div>
-  <div id="slot"></div>
-  <div id="stage">
-    <div id="tags">
-      <a class="tag" href="#proyectos">
-        Mis proyectos
-      </a>
-      <a class="tag" href="#sobre-mi">
-        Sobre mí
-      </a>
-      <a class="tag" href="#balda">
-        Mi balda
-      </a>
-    </div>
+  <div id="hueco-cuarto"></div>
+  <div id="cuarto">
+    <a class="etiqueta" href="#proyectos">
+      Mis proyectos
+    </a>
+    <a class="etiqueta" href="#sobre-mi">
+      Sobre mí
+    </a>
+    <a class="etiqueta" href="#balda">
+      Mi balda
+    </a>
   </div>
-  <button id="light" aria-pressed="false">
+  <button id="luz" aria-pressed="false">
     Apagar la luz
   </button>
-  <p id="wait" role="status"></p>
+  <p id="aviso" role="status"></p>
 </main>
-<button id="back" hidden>
+<button id="volver" hidden>
   Volver al cuarto
 </button>

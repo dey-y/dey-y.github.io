@@ -12,11 +12,35 @@ npm run build    # genera dist/
 
 Necesita Node 22.23.4 o superior.
 
+## Añadir un proyecto
+
+1. Copia `src/content/proyectos/_plantilla.md` con otro nombre, sin espacios ni `_` delante: `mi-proyecto.md`.
+2. Rellénalo. La propia plantilla explica cada dato.
+
+No hay que tocar nada más. Si falta algo obligatorio, `npm run build` dice qué es y en qué archivo.
+
+Los textos de «Sobre mí» están en `src/content/sobre_mi.md`.
+
 ## Dónde está cada cosa
 
-- `src/components/`: los textos de cada sección.
-- `src/styles/`: colores, páginas y cuarto.
-- `src/scripts/cuarto/`: la escena 3D (muebles, balda, personaje, pantallas y cámara).
+```
+src/
+├── content/          textos: proyectos y «Sobre mí»
+├── components/       las secciones de la página
+├── styles/           un archivo de estilos por sección
+└── scripts/
+    ├── web/          botón de la luz y barra de proyectos
+    └── cuarto/       la escena 3D
+        ├── index.js      punto de partida: une todo y lo pone en marcha
+        ├── construir.js  coloca los objetos en el cuarto
+        ├── base/         luces, colores y piezas básicas (caja, cilindro…)
+        ├── muebles/      cama, tele, lámpara, armario de red…
+        ├── escritorio/   mesa, monitor, portátil, teclado, silla…
+        ├── balda/        figuras y mangas
+        ├── personaje/    el muñeco
+        ├── dibujos/      lo que se ve en las pantallas y en la ventana
+        └── movimiento/   rutina del personaje, cámara y controles
+```
 
 Three.js está fijado en la versión 0.128: las posteriores cambian cómo se calculan la luz y los colores.
 

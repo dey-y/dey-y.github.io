@@ -1,0 +1,11 @@
+---
+interface Props {
+  lista: string[];
+}
+---
+
+<ul class="tecnologias" aria-label="Hecho con">
+  {Astro.props.lista.map((tecnologia) => (
+    <li>{tecnologia}</li>
+  ))}
+</ul>

@@ -1,110 +1,76 @@
-/* con 3D, la habitación ocupa la ventana y las secciones son las pantallas */
-.tres {
+/*
+  Con 3D, el cuarto ocupa la ventana y cada sección se abre encima.
+  JavaScript añade estas clases a <html>:
+    con-3d      el navegador puede con el 3D
+    listo       ya se puede animar
+    en-seccion  hay una sección abierta
+*/
+.con-3d {
   overflow: hidden;
 }
-.tres:not(.ya) * {
+.con-3d:not(.listo) * {
   transition: none !important;
 }
-.tres #inicio {
+.con-3d #inicio {
   position: fixed;
   inset: 0;
 }
-.tres #stage {
+.con-3d #cuarto {
   display: block;
   position: absolute;
   inset: 0;
 }
-#stage canvas {
+#cuarto canvas {
   display: block;
   width: 100%;
   height: 100%;
   cursor: grab;
   touch-action: none;
 }
-.tres #slot {
+/* Zona de la ventana en la que se encaja el cuarto. */
+.con-3d #hueco-cuarto {
   position: absolute;
   inset: 0 0 0 33%;
   pointer-events: none;
 }
-.tres #hi {
+
+/* Textos de la portada, por encima del cuarto. */
+.con-3d #presentacion {
   position: absolute;
   left: max(5vw, 20px);
   top: clamp(24px, 11vh, 110px);
+  z-index: 2;
   width: min(440px, 29vw);
   padding: 0;
-  z-index: 2;
   pointer-events: none;
   transition:
     opacity 0.35s,
     visibility 0.35s;
 }
-.tres #go a {
+.con-3d .botones-portada a {
   pointer-events: auto;
 }
-.tres #light {
+.con-3d #luz {
   display: block;
   position: absolute;
   left: max(5vw, 20px);
   bottom: 36px;
   z-index: 3;
-  background: var(--slot);
-  color: var(--ink);
   transition:
     opacity 0.35s,
     visibility 0.35s;
 }
-.tag {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 2;
-  background: #fff;
-  color: #2a1118;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 1;
-  padding: 11px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background 0.2s,
-    opacity 0.3s,
-    visibility 0.3s;
-}
-.tag:hover,
-.tag.on {
-  background: #ffc13d;
-}
-.tres #proyectos {
-  transition: none;
-}
-.ya:not(.fuera) #hi,
-.ya:not(.fuera) #light,
-.ya:not(.fuera) .tag {
-  transition:
-    opacity 0.35s 0.7s,
-    visibility 0s,
-    background 0.2s,
-    color 0.2s;
-}
-.fuera #hi,
-.fuera #light,
-.fuera .tag {
-  opacity: 0;
-  visibility: hidden;
-}
-.tres #wait {
+.con-3d #aviso {
   display: block;
   position: absolute;
   left: 50%;
   bottom: 36px;
-  transform: translateX(-50%);
   z-index: 3;
   font-weight: 700;
   pointer-events: none;
+  transform: translateX(-50%);
 }
-#back {
+#volver {
   position: fixed;
   left: 20px;
   top: 10px;
@@ -113,157 +79,86 @@
   background: #fdf1e6;
   color: #5a1023;
 }
-.tres .scr {
-  position: fixed;
-  overflow: auto;
-  border-radius: 6px;
+
+/* Al abrir una sección, la portada se esconde; al volver, espera a que se aleje la cámara. */
+.en-seccion #presentacion,
+.en-seccion #luz,
+.en-seccion .etiqueta {
   opacity: 0;
   visibility: hidden;
+}
+.listo:not(.en-seccion) #presentacion,
+.listo:not(.en-seccion) #luz,
+.listo:not(.en-seccion) .etiqueta {
   transition:
-    opacity 0.3s,
-    visibility 0.3s;
-  overscroll-behavior: contain;
-  scrollbar-color: #6b5c62 transparent;
+    opacity 0.35s 0.7s,
+    visibility 0s,
+    background 0.2s,
+    color 0.2s;
+}
+
+/* Las páginas: JavaScript pone su sitio y su tamaño. */
+.con-3d .pagina {
+  position: fixed;
   z-index: 5;
-}
-.tres .scr.ver {
-  opacity: 1;
-  visibility: visible;
-}
-.tres .page {
-  display: none;
-}
-.tres .page.ver {
-  display: block;
-}
-.tres #balda {
-  display: flex;
-  visibility: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   opacity: 0;
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  width: min(560px, calc(100vw - 24px));
-  z-index: 6;
-  align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border-radius: 20px;
-  background: #fdf1e6;
-  color: #2a1118;
-  transition:
-    opacity 0.3s,
-    visibility 0.3s;
+  visibility: hidden;
 }
-.tres #balda.ver {
+.con-3d .pagina.visible {
   opacity: 1;
   visibility: visible;
 }
-#balda div {
-  flex: 1;
+/* Aparece de golpe porque ya se veía copiada en el monitor. */
+.con-3d #proyectos {
+  border-radius: 6px;
+  transition: none;
+  scrollbar-color: #6b5c62 transparent;
 }
-#balda h2 {
-  font-size: 25px;
+/* Entra deslizándose desde la derecha. */
+.con-3d #sobre-mi {
+  border-radius: 28px 0 0 28px;
+  transform: translateX(60px);
+  transition:
+    opacity 0.35s,
+    visibility 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.6s,
+    color 0.6s;
+  scrollbar-color: var(--texto-suave) transparent;
 }
-#balda p {
-  font-size: 17px;
-  line-height: 1.35;
-  margin-top: 4px;
+.con-3d #sobre-mi.visible {
+  transform: none;
 }
-#balda #bc {
-  font-size: 14px;
-}
-#bc:empty {
-  display: none;
-}
-#bc a {
-  color: inherit;
-}
-#balda button {
-  width: 48px;
-  height: 48px;
-  flex: none;
-  border: 0;
-  border-radius: 14px;
-  background: #7a1a32;
-  color: #fff;
-  font-size: 28px;
-  line-height: 1;
-}
-#balda button:hover {
-  background: #a3243f;
-}
+
 @media (max-width: 760px) {
-  .tres #inicio {
+  .con-3d #inicio {
     display: flex;
     flex-direction: column;
     padding: 22px 20px 20px;
   }
-  .tres #hi {
+  .con-3d #presentacion {
     position: static;
     width: auto;
   }
-  #hi p {
-    margin-top: 10px;
-    font-size: 18px;
-  }
-  h1 {
-    font-size: clamp(38px, 11.5vw, 54px);
-  }
-  #go {
-    margin-top: 16px;
-    gap: 10px;
-  }
-  #go a {
-    padding: 13px 16px;
-  }
-  .tres #slot {
+  .con-3d #hueco-cuarto {
     position: static;
     flex: 1;
     margin: 0 -20px;
   }
-  .tres #light {
+  .con-3d #luz {
     position: relative;
     left: auto;
     bottom: auto;
     align-self: flex-start;
   }
-  .tag {
-    font-size: 14px;
-    padding: 9px 10px;
-  }
-  .int,
-  .par,
-  .otros > li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .url {
-    display: none;
-  }
-  .nave {
-    justify-content: space-between;
-  }
-  .gr img {
-    aspect-ratio: 2;
-    border-radius: 14px;
-  }
-  .fotos ul {
-    gap: 10px;
-  }
-  .fotos a {
-    font-size: 16px;
-  }
-  .tres .scr {
+  .con-3d #proyectos {
     border-radius: 18px;
   }
-  .tres #sobre-mi {
+  /* En el móvil sube desde abajo. */
+  .con-3d #sobre-mi {
     border-radius: 0;
     transform: translateY(60px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
   }
 }

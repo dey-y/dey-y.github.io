@@ -1,0 +1,29 @@
+---
+/* Un proyecto de la lista «También he hecho». */
+import { render, type CollectionEntry } from "astro:content";
+import Tecnologias from "./Tecnologias.astro";
+
+interface Props {
+  proyecto: CollectionEntry<"proyectos">;
+}
+const { proyecto } = Astro.props;
+const { nombre, frase, codigo, hecho_con } = proyecto.data;
+const { Content } = await render(proyecto);
+---
+
+<li id={`proyecto-${proyecto.id}`}>
+  <h4>
+    {codigo ? (
+      <a href={codigo} target="_blank" rel="noopener">
+        {nombre}
+      </a>
+    ) : (
+      nombre
+    )}
+  </h4>
+  <div>
+    <p class="frase">{frase}</p>
+    <Content />
+    <Tecnologias lista={hecho_con} />
+  </div>
+</li>

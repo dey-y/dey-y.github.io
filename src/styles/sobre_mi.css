@@ -1,0 +1,149 @@
+/* «Sobre mí». */
+#sobre-mi .contenido {
+  container-type: inline-size; /* las columnas dependen del ancho de la página, no de la ventana */
+}
+.quien-soy {
+  margin-top: 18px;
+}
+.quien-soy p + p {
+  margin-top: 14px;
+}
+.quien-soy p:first-child {
+  font-weight: 500;
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.3;
+}
+
+.un-poco-mas {
+  margin-top: 30px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+.un-poco-mas h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+.un-poco-mas dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+.un-poco-mas dt {
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+}
+#sobre-mi dd {
+  line-height: 1.4;
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0 44px;
+}
+
+.estudios {
+  margin-top: 10px;
+}
+.estudios li {
+  display: grid;
+  grid-template-areas:
+    "titulo estado"
+    "centro estado";
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  padding: 9px 0;
+  border-bottom: 2px solid var(--panel);
+}
+.estudios li:last-child {
+  border: 0;
+}
+.estudios .titulo {
+  grid-area: titulo;
+  font-weight: 700;
+  font-size: 19px;
+}
+.estudios .centro {
+  grid-area: centro;
+  color: var(--texto-suave);
+}
+.estudios .estado {
+  grid-area: estado;
+  align-self: center;
+  color: var(--texto-suave);
+}
+
+.intereses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+  margin-top: 14px;
+}
+.intereses dt {
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* Las fotos salen de la escena, así que solo existen con 3D. */
+.fotos {
+  display: none;
+}
+.con-3d .fotos {
+  display: block;
+}
+.fotos ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.fotos li a {
+  display: block;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.fotos canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 9px;
+  border-radius: 16px;
+  background: #4a4650;
+  transition: transform 0.25s;
+}
+.fotos li a:hover canvas {
+  transform: translateY(-5px);
+}
+.fotos .credito {
+  margin-top: 14px;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+@container (max-width: 640px) {
+  .dos-columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 400px) {
+  .un-poco-mas dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .intereses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fotos ul {
+    gap: 10px;
+  }
+  .fotos li a {
+    font-size: 16px;
+  }
+}

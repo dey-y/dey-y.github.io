@@ -1,0 +1,40 @@
+---
+/* Un proyecto en grande. Lo que no tenga (imagen, código o dato) no se enseña. */
+import type { CollectionEntry } from "astro:content";
+import Tecnologias from "./Tecnologias.astro";
+
+interface Props {
+  proyecto: CollectionEntry<"proyectos">;
+}
+const { id, data, rendered } = Astro.props.proyecto;
+const { nombre, frase, codigo, imagen, dato, hecho_con } = data;
+
+/* Cada título «##» del archivo empieza una columna. En la página es un h4, porque va dentro de un h3. */
+const apartados = (rendered?.html ?? "")
+  .replaceAll(/<h2[^>]*>/g, "<h4>")
+  .replaceAll("</h2>", "</h4>")
+  .split(/(?=<h4)/)
+  .filter((html) => html.trim());
+---
+
+<article class="destacado" id={`proyecto-${id}`}>
+  {imagen && <img src={imagen.src} alt={`Imagen de ${nombre}`} width={imagen.width} height={imagen.height} />}
+  <div class="cabecera">
+    <h3>{nombre}</h3>
+    {codigo && (
+      <a class="boton" href={codigo} target="_blank" rel="noopener">
+        Ver el código<span class="solo-lectores"> de {nombre}</span>
+      </a>
+    )}
+  </div>
+  <p class="entradilla">{frase}</p>
+  <div class="apartados">
+    {apartados.map((html) => (
+      <div set:html={html} />
+    ))}
+  </div>
+  <div class="ficha-tecnica">
+    <Tecnologias lista={hecho_con} />
+    {dato && <span>{dato}</span>}
+  </div>
+</article>
