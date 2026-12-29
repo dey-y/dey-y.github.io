@@ -1,6 +1,6 @@
 ---
 github: https://github.com/dey-y
-# correo: pendiente de elegir uno público
+correo: ddeyysu9@gmail.com
 
 un_poco_mas:
   - titulo: A qué juego
