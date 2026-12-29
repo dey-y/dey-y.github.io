@@ -1,0 +1,153 @@
+---
+import nixfile from "../assets/nixfile.jpg";
+import relay from "../assets/relay.jpg";
+---
+
+<section id="proyectos" class="scr" tabindex="-1" aria-labelledby="mp">
+  <nav class="nave" aria-label="Proyectos">
+    <span class="url">dey-y.github.io/proyectos</span>
+    <a href="#proyectos/nixfile">Nixfile</a>
+    <a href="#proyectos/relay">Relay</a>
+    <a href="#proyectos/otros">Otros</a>
+  </nav>
+  <div class="bio">
+    <h2 id="mp">Mis proyectos</h2>
+    <p class="lead">
+      Herramientas que me hacían falta y no encontraba a mi gusto. Las diseño y las pruebo yo, y las
+      desarrollo con ayuda de IA.
+    </p>
+    <article class="gr" id="p-nixfile">
+      <img src={nixfile.src} alt="Banner de Nixfile" width="1320" height="440" />
+      <div class="cab">
+        <h3>Nixfile</h3>
+        <a class="out" href="https://github.com/dey-y/Nixfiles" target="_blank" rel="noopener">
+          Ver el código<span class="ocu"> de Nixfile</span>
+        </a>
+      </div>
+      <p class="lead">
+        Un gestor de archivos que también es la ventana de «Abrir» y «Guardar» de todo el sistema.
+      </p>
+      <div class="par">
+        <div>
+          <h4>Por qué lo hice</h4>
+          <p>
+            En Hyprland, el gestor de archivos y el selector que abren los programas son dos aplicaciones
+            distintas, y casi nunca se parecen. Quería una sola, a mi gusto.
+          </p>
+        </div>
+        <div>
+          <h4>Qué hace</h4>
+          <ul class="pt">
+            <li>Lee el disco en segundo plano, así la ventana no se congela.</li>
+            <li>Cambia de colores en vivo con el resto del escritorio.</li>
+            <li>Permite deshacer, tiene paleta de comandos y terminal integrada.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie">
+        <ul class="te" aria-label="Hecho con">
+          <li>Rust</li>
+          <li>GTK4</li>
+          <li>CSS</li>
+        </ul>
+        <span>58 pruebas automáticas</span>
+      </div>
+    </article>
+    <article class="gr" id="p-relay">
+      <img src={relay.src} alt="Banner de Relay" width="1320" height="440" />
+      <div class="cab">
+        <h3>Relay</h3>
+        <a class="out" href="https://github.com/dey-y/Relay" target="_blank" rel="noopener">
+          Ver el código<span class="ocu"> de Relay</span>
+        </a>
+      </div>
+      <p class="lead">
+        Una aplicación de escritorio para que dos agentes de IA trabajen en el mismo proyecto.
+      </p>
+      <div class="par">
+        <div>
+          <h4>Por qué lo hice</h4>
+          <p>
+            Usaba dos agentes por separado y tenía que hacer de mensajero entre ellos. Relay los junta usando
+            las suscripciones que ya tenía, sin pagar por cada petición.
+          </p>
+        </div>
+        <div>
+          <h4>Qué hace</h4>
+          <ul class="pt">
+            <li>Un solo chat y una terminal real para cada agente.</li>
+            <li>Uno dirige y reparte las tareas; yo apruebo el plan.</li>
+            <li>Avisa de qué archivos usa cada uno para que no se pisen.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie">
+        <ul class="te" aria-label="Hecho con">
+          <li>Tauri</li>
+          <li>Rust</li>
+          <li>Svelte</li>
+        </ul>
+        <span>32 pruebas automáticas</span>
+      </div>
+    </article>
+    <h3 class="ot" id="p-otros">
+      También he hecho
+    </h3>
+    <ul class="otros">
+      <li id="p-lunes">
+        <h4>Operación Lunes de Guardia</h4>
+        <div>
+          <p class="l2">Una gincana de ciberseguridad para 1º de ASIX y SMX.</p>
+          <p>
+            Tiene su propio portal web y funciona sin conexión a internet, para poder jugarla en cualquier
+            aula.
+          </p>
+          <ul class="te" aria-label="Hecho con">
+            <li>FastAPI</li>
+            <li>Docker</li>
+            <li>Kali</li>
+          </ul>
+        </div>
+      </li>
+      <li id="p-fondos">
+        <h4>Caelestia Live Wallpapers</h4>
+        <div>
+          <p class="l2">Fondos en movimiento para mi escritorio, elegidos con un clic.</p>
+          <p>
+            Enseña el vídeo a pantalla completa mientras recorres la lista, adapta los colores del escritorio
+            y pone el mismo fondo en el inicio de sesión.
+          </p>
+          <ul class="te" aria-label="Hecho con">
+            <li>NixOS</li>
+            <li>mpv</li>
+            <li>systemd</li>
+          </ul>
+        </div>
+      </li>
+      <li id="p-transferencia">
+        <h4>Transferencia entre equipos</h4>
+        <div>
+          <p class="l2">Estar en clase, acordarte de una práctica que está en casa y poder cogerla.</p>
+          <p>
+            Conecta mi portátil con NixOS y mi PC con Windows 11 por una red privada. Cada uno ve las carpetas
+            compartidas del otro como si fueran suyas.
+          </p>
+          <ul class="te" aria-label="Hecho con">
+            <li>Tailscale</li>
+            <li>SFTP</li>
+            <li>OpenSSH</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+    <p class="fin">
+      <a class="out" href="#sobre-mi">
+        Conóceme
+      </a>
+      <a href="https://github.com/dey-y" target="_blank" rel="noopener">
+        github.com/dey-y
+      </a>
+      <span>Correo por añadir</span>
+    </p>
+  </div>
+</section>
