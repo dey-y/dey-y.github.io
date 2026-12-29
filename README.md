@@ -1,6 +1,6 @@
 # Portfolio de Deimar
 
-Mi portfolio: un cuarto en 3D que sirve de menú. Hecho con [Astro](https://astro.build) y [Three.js](https://threejs.org), con ayuda de IA.
+Mi portfolio: un cuarto en 3D que sirve de menú. Se ve en **[dey-y.github.io](https://dey-y.github.io)**. Hecho con [Astro](https://astro.build) y [Three.js](https://threejs.org), con ayuda de IA.
 
 ## Uso
 
@@ -20,6 +20,10 @@ Necesita Node 22.23.4 o superior.
 No hay que tocar nada más. Si falta algo obligatorio, `npm run build` dice qué es y en qué archivo.
 
 Los textos de «Sobre mí» están en `src/content/sobre_mi.md`.
+
+## Publicar
+
+Cada cambio que se sube a `main` se publica solo en GitHub Pages (`.github/workflows/publicar.yml`).
 
 ## Dónde está cada cosa
 
