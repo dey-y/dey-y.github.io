@@ -155,7 +155,10 @@ export function crearRecorrido(partes) {
     const actividad = SECCIONES[abierta]?.actividad;
     const estaEnSuSitio = actividad === rutina.actividad() && animacion.haLlegadoA(actividad);
     if (abierta && camara.seccion() !== abierta && camara.haLlegado() && estaEnSuSitio) {
-      if (abierta === 'proyectos') copiaMonitor.actualizar();
+      if (abierta === 'proyectos') {
+        bajarHastaProyecto(detalle); // la copia tiene que enseñar lo mismo que la página
+        copiaMonitor.actualizar();
+      }
       camara.mirarA(abierta);
       buscar('#aviso').textContent = '';
     }
